@@ -1,0 +1,323 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #fff; }
+
+.page { font-family: 'Segoe UI', var(--font-sans); padding: 1rem 0; }
+
+.poster {
+  background: #fff;
+  border: 2px solid #1a56db;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+}
+
+.header {
+  background: #1a56db;
+  padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.header-left { display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 44px; height: 44px;
+  background: #fff;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 800; color: #1a56db;
+  flex-shrink: 0;
+}
+.brand-block .name { font-size: 18px; font-weight: 700; color: #fff; line-height: 1.2; }
+.brand-block .loc { font-size: 11px; color: #bfdbfe; margin-top: 1px; }
+.ad-label {
+  background: #fff;
+  color: #1a56db; font-size: 10px; font-weight: 700;
+  padding: 4px 12px; border-radius: 20px;
+  letter-spacing: 0.8px; text-transform: uppercase;
+}
+
+.slogan-bar {
+  background: #eff6ff;
+  border-bottom: 1px solid #bfdbfe;
+  padding: 9px 24px;
+  text-align: center;
+  font-size: 14px; font-weight: 600; color: #1e40af;
+  letter-spacing: 0.3px;
+}
+.slogan-bar span { color: #1a56db; }
+
+.body { padding: 22px 24px 0; }
+
+.headline {
+  font-size: 27px; font-weight: 800;
+  color: #0f172a; line-height: 1.2;
+  margin-bottom: 8px;
+}
+.headline .blue { color: #1a56db; }
+
+.desc {
+  font-size: 13px; color: #475569; line-height: 1.65;
+  margin-bottom: 20px; max-width: 560px;
+}
+
+.section-label {
+  font-size: 10px; font-weight: 700; color: #1a56db;
+  text-transform: uppercase; letter-spacing: 1.2px;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.section-label::after {
+  content: '';
+  flex: 1; height: 1px; background: #bfdbfe;
+}
+
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+.feat-box {
+  background: #f8faff;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  padding: 14px 12px 12px;
+}
+.feat-icon-row {
+  width: 34px; height: 34px;
+  background: #dbeafe;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.feat-title { font-size: 12px; font-weight: 700; color: #1e3a8a; margin-bottom: 3px; }
+.feat-desc { font-size: 11px; color: #64748b; line-height: 1.4; }
+
+.offer-box {
+  background: #eff6ff;
+  border: 1.5px solid #93c5fd;
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px; flex-wrap: wrap; gap: 12px;
+}
+.price-left .was { font-size: 12px; color: #94a3b8; text-decoration: line-through; }
+.price-left .now { font-size: 32px; font-weight: 800; color: #1a56db; line-height: 1; }
+.price-left .mo { font-size: 12px; color: #64748b; }
+.price-left .note { font-size: 11px; color: #1e40af; font-weight: 600; margin-top: 4px; }
+.badge-col { text-align: center; }
+.off-badge {
+  background: #1a56db;
+  color: #fff; font-size: 20px; font-weight: 800;
+  padding: 10px 18px; border-radius: 10px;
+  display: block;
+}
+.off-sub { font-size: 10px; color: #64748b; margin-top: 4px; }
+
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+.plan-card {
+  border: 1px solid #dbeafe;
+  border-radius: 10px; padding: 12px;
+  background: #fff; text-align: center;
+}
+.plan-card.highlight { border: 2px solid #1a56db; background: #eff6ff; }
+.plan-name { font-size: 11px; font-weight: 700; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.plan-price { font-size: 18px; font-weight: 800; color: #1a56db; }
+.plan-price span { font-size: 10px; font-weight: 400; color: #64748b; }
+.plan-note { font-size: 10px; color: #64748b; margin-top: 3px; }
+.popular-tag {
+  background: #1a56db; color: #fff;
+  font-size: 9px; font-weight: 700;
+  padding: 2px 8px; border-radius: 20px;
+  display: inline-block; margin-bottom: 6px;
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+
+.cta-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 22px; }
+
+.btn-download {
+  background: #fff;
+  color: #1a56db;
+  border: 2px solid #1a56db;
+  font-size: 13px; font-weight: 700;
+  padding: 11px 24px; border-radius: 8px;
+  cursor: pointer; font-family: inherit;
+}
+.btn-download:hover { background: #eff6ff; }
+.btn-free {
+  background: #1a56db;
+  color: #fff; border: 2px solid #1a56db;
+  font-size: 13px; font-weight: 700;
+  padding: 11px 24px; border-radius: 8px;
+  cursor: pointer; font-family: inherit;
+}
+.btn-free:hover { background: #1e40af; border-color: #1e40af; }
+.web-link { font-size: 12px; color: #94a3b8; }
+
+.footer {
+  background: #f0f7ff;
+  border-top: 1px solid #dbeafe;
+  padding: 10px 24px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+.footer-left { font-size: 11px; color: #64748b; }
+.footer-left strong { color: #1a56db; }
+.socials { display: flex; gap: 6px; }
+.soc {
+  font-size: 10px; color: #1e40af;
+  background: #dbeafe; border: 0.5px solid #93c5fd;
+  padding: 3px 9px; border-radius: 20px; font-weight: 600;
+}
+
+.audience-card {
+  background: #fff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px; padding: 16px 20px;
+  margin-bottom: 1rem;
+}
+.aud-head { font-size: 11px; font-weight: 700; color: #1a56db; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+.aud-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.aud-cell .lbl { font-size: 10px; color: #94a3b8; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+.aud-cell .val { font-size: 13px; font-weight: 600; color: #0f172a; }
+</style>
+
+<div class="page">
+  <h2 style="position:absolute;left:-9999px;" class="sr-only">EduTech Solutions full advertisement poster with all required elements</h2>
+
+  <div class="poster">
+
+    <div class="header">
+      <div class="header-left">
+        <div class="logo">E</div>
+        <div class="brand-block">
+          <div class="name">EduTech Solutions</div>
+          <div class="loc">Peshawar, Khyber Pakhtunkhwa, Pakistan</div>
+        </div>
+      </div>
+      <div class="ad-label">Advertisement</div>
+    </div>
+
+    <div class="slogan-bar">
+      <span>"Parho Aage Badho</span> — Learn Smarter, Not Harder."
+    </div>
+
+    <div class="body">
+
+      <div class="headline">
+        Affordable Online Education<br>
+        <span class="blue">for Every Student in Pakistan.</span>
+      </div>
+      <div class="desc">
+        EduTech Solutions is a digital learning platform offering BISE & HEC aligned courses in Urdu and Pashto. Designed for students from Grade 9 to University — study on any phone, at any time, even without internet.
+      </div>
+
+      <div class="section-label">Key features &amp; benefits</div>
+      <div class="features">
+        <div class="feat-box">
+          <div class="feat-icon-row" style="font-size:16px;">📱</div>
+          <div class="feat-title">Works Offline</div>
+          <div class="feat-desc">Download lectures &amp; study without internet connection</div>
+        </div>
+        <div class="feat-box">
+          <div class="feat-icon-row" style="font-size:16px;">🎓</div>
+          <div class="feat-title">Local Syllabus</div>
+          <div class="feat-desc">BISE &amp; HEC aligned in Urdu &amp; Pashto language</div>
+        </div>
+        <div class="feat-box">
+          <div class="feat-icon-row" style="font-size:16px;">💬</div>
+          <div class="feat-title">Live Q&amp;A Sessions</div>
+          <div class="feat-desc">Weekly live sessions with qualified subject teachers</div>
+        </div>
+        <div class="feat-box">
+          <div class="feat-icon-row" style="font-size:16px;">📊</div>
+          <div class="feat-title">Progress Tracking</div>
+          <div class="feat-desc">Smart quizzes &amp; performance dashboard for students</div>
+        </div>
+        <div class="feat-box">
+          <div class="feat-icon-row" style="font-size:16px;">🏅</div>
+          <div class="feat-title">Certificates</div>
+          <div class="feat-desc">Get verified certificates after completing any course</div>
+        </div>
+        <div class="feat-box">
+          <div class="feat-icon-row" style="font-size:16px;">💳</div>
+          <div class="feat-title">Easy Payment</div>
+          <div class="feat-desc">Pay via JazzCash, Easypaisa or bank transfer</div>
+        </div>
+      </div>
+
+      <div class="section-label">Special launch offer</div>
+      <div class="offer-box">
+        <div class="price-left">
+          <div class="was">PKR 599 / month</div>
+          <div class="now">PKR 299</div>
+          <div class="mo">per month</div>
+          <div class="note">First 3 months only — Limited seats!</div>
+        </div>
+        <div class="badge-col">
+          <span class="off-badge">50% OFF</span>
+          <div class="off-sub">Launch discount</div>
+        </div>
+      </div>
+
+      <div class="section-label">Choose your plan</div>
+      <div class="plans">
+        <div class="plan-card">
+          <div class="plan-name">Free</div>
+          <div class="plan-price">PKR 0 <span>/ month</span></div>
+          <div class="plan-note">Limited courses, no live sessions</div>
+        </div>
+        <div class="plan-card highlight">
+          <div class="popular-tag">Most Popular</div>
+          <div class="plan-name">Student Premium</div>
+          <div class="plan-price">PKR 299 <span>/ month</span></div>
+          <div class="plan-note">All courses + Live Q&amp;A + Notes</div>
+        </div>
+        <div class="plan-card">
+          <div class="plan-name">Professional</div>
+          <div class="plan-price">PKR 799 <span>/ month</span></div>
+          <div class="plan-note">Skill courses + Certificate</div>
+        </div>
+      </div>
+
+      <div class="section-label">Get started today</div>
+      <div class="cta-row">
+        <button class="btn-download" onclick="sendPrompt('How do I share my EduTech Solutions advertisement link for the assignment submission?')">Download App Now</button>
+        <button class="btn-free">Try for Free</button>
+        <span class="web-link">www.edutech-solutions.pk</span>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div class="footer-left">
+        <strong>EduTech Solutions</strong> · Contact: 0300-0000000 · info@edutech-solutions.pk
+      </div>
+      <div class="socials">
+        <span class="soc">Facebook</span>
+        <span class="soc">Instagram</span>
+        <span class="soc">TikTok</span>
+        <span class="soc">WhatsApp</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="audience-card">
+    <div class="aud-head">Target audience — clearly defined</div>
+    <div class="aud-row">
+      <div class="aud-cell">
+        <div class="lbl">Age group</div>
+        <div class="val">14 – 28 years</div>
+      </div>
+      <div class="aud-cell">
+        <div class="lbl">Gender</div>
+        <div class="val">Male &amp; Female</div>
+      </div>
+      <div class="aud-cell">
+        <div class="lbl">Location</div>
+        <div class="val">Urban &amp; Rural KP</div>
+      </div>
+      <div class="aud-cell">
+        <div class="lbl">Interests</div>
+        <div class="val">Education, Career growth</div>
+      </div>
+    </div>
+  </div>
+
+</div>
